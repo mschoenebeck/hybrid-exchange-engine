@@ -59,9 +59,9 @@ That shared terminal price is the mathematical core of the native hybrid matchin
 
 Pricing, liquidity movement, fee calculations, square-root prices, and settlement boundaries are executed with deterministic fixed-point integer arithmetic rather than floating point.
 
-The implementation uses `fp128`, a signed 128-bit decimal fixed-point type designed for reproducible financial calculations with explicit normalization and rounding.
+The implementation uses [`fp128`](https://github.com/mschoenebeck/fp128), a signed 128-bit decimal fixed-point type designed for reproducible financial calculations with explicit normalization and rounding.
 
-The `fp128` implementation and its documentation are planned for a separate public repository.
+The public `fp128` repository currently contains the complete design and API documentation. Its implementation source is planned for a later release.
 
 ## Documentation
 

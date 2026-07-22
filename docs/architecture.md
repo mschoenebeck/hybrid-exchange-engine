@@ -377,7 +377,7 @@ The engine does not use floating-point arithmetic for pricing or liquidity math.
 
 The formulas in this document are written as real-number equations. The implementation executes them using deterministic fixed-point integer arithmetic and then normalizes final accounting values back to asset precision.
 
-For details, see [`fp128.md`](fp128.md).
+For details, see the public [`fp128` repository](https://github.com/mschoenebeck/fp128), which currently contains the complete design and API documentation. Its implementation source is planned for a later release.
 
 ---
 
