@@ -49,9 +49,9 @@ The limit order book is the standard model used by most professional exchanges. 
 
 Constant-product automated market makers were popularized in DeFi by early Uniswap-style pools. Uniswap describes the basic AMM pricing rule as:
 
-$$
+```math
 x \cdot y = k
-$$
+```
 
 where $x$ and $y$ are token reserves and $k$ is the invariant. See the official Uniswap documentation on [how Uniswap works](https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works).
 
@@ -354,9 +354,9 @@ Subscript convention:
 
 For example:
 
-$$
+```math
 \Delta q = \Delta q_1 + \Delta q_2
-$$
+```
 
 means that the total quote amount routed into combined pool liquidity is split between the constant-product pool and the active concentrated-liquidity layer.
 
@@ -387,15 +387,15 @@ The limit order book consists of bids and asks at discrete price levels.
 
 A resting ask sells base for quote at a fixed price $P$:
 
-$$
+```math
 \Delta q = P \Delta b
-$$
+```
 
 A resting bid buys base for quote at a fixed price $P$:
 
-$$
+```math
 \Delta b = \frac{\Delta q}{P}
-$$
+```
 
 Inside a single order-book row, there is no curve slippage. The price is fixed until the row is fully consumed. Once the row is exhausted, the next row becomes the next discrete liquidity boundary.
 
@@ -416,15 +416,15 @@ Let:
 
 The basic invariant is:
 
-$$
+```math
 q b = k
-$$
+```
 
 The pool price is:
 
-$$
+```math
 P = \frac{q}{b}
-$$
+```
 
 The implementation uses asymmetric fee injection: the effective swap amount determines output, while the fee-adjusted amount updates the reserve. This preserves deterministic accounting and fee accrual while keeping the swap curve explicit.
 
@@ -438,45 +438,45 @@ A buy means quote enters the pool and base leaves the pool.
 
 Let $\Delta q_1$ be the quote amount routed into the constant-product pool. The base output $\Delta b_1$ is determined by the constant-product relation:
 
-$$
+```math
 q b = (q + \Delta q_1)(b - \Delta b_1)
-$$
+```
 
 Solving for base output:
 
-$$
+```math
 \Delta b_1
 =
 \frac{b\Delta q_1}{q+\Delta q_1}
-$$
+```
 
 The quote reserve receives the fee-adjusted amount:
 
-$$
+```math
 q' = q + (1+f)\Delta q_1
-$$
+```
 
 The base reserve becomes:
 
-$$
+```math
 b' = b - \Delta b_1
-$$
+```
 
 The final constant-product price after the buy is therefore:
 
-$$
+```math
 P'_{CP,buy}
 =
 \frac{q + (1+f)\Delta q_1}{b - \Delta b_1}
-$$
+```
 
 Using the output formula above, this can be written compactly as:
 
-$$
+```math
 P'_{CP,buy}
 =
 \frac{(q+\Delta q_1)(q+(1+f)\Delta q_1)}{q b}
-$$
+```
 
 ---
 
@@ -486,15 +486,15 @@ During matching, the engine often needs to know how much quote is required to mo
 
 Starting from:
 
-$$
+```math
 P_T
 =
 \frac{(q+\Delta q_1)(q+(1+f)\Delta q_1)}{q b}
-$$
+```
 
 solving for $\Delta q_1$ gives:
 
-$$
+```math
 \Delta q_1
 =
 -\frac{q}{2}
@@ -512,7 +512,7 @@ $$
 -
 \frac{q^2 - P_T q b}{1+f}
 }
-$$
+```
 
 The other quadratic root is mathematically present, but the implementation selects the executable root. In code, this corresponds to the `dq_pool` calculation when a buy segment is matched against the constant-product pool up to a target price.
 
@@ -524,45 +524,45 @@ A sell means base enters the pool and quote leaves the pool.
 
 Let $\Delta b_1$ be the base amount routed into the constant-product pool. The quote output $\Delta q_1$ is determined by:
 
-$$
+```math
 q b = (q - \Delta q_1)(b + \Delta b_1)
-$$
+```
 
 Solving for quote output:
 
-$$
+```math
 \Delta q_1
 =
 \frac{q\Delta b_1}{b+\Delta b_1}
-$$
+```
 
 The base reserve receives the fee-adjusted amount:
 
-$$
+```math
 b' = b + (1+f)\Delta b_1
-$$
+```
 
 The quote reserve becomes:
 
-$$
+```math
 q' = q - \Delta q_1
-$$
+```
 
 The final constant-product price after the sell is:
 
-$$
+```math
 P'_{CP,sell}
 =
 \frac{q - \Delta q_1}{b + (1+f)\Delta b_1}
-$$
+```
 
 Using the output formula above, this can be written compactly as:
 
-$$
+```math
 P'_{CP,sell}
 =
 \frac{q b}{(b+\Delta b_1)(b+(1+f)\Delta b_1)}
-$$
+```
 
 ---
 
@@ -572,15 +572,15 @@ For sell-side execution, the engine may need to know how much base input is requ
 
 Starting from:
 
-$$
+```math
 P_T
 =
 \frac{q b}{(b+\Delta b_1)(b+(1+f)\Delta b_1)}
-$$
+```
 
 solving for $\Delta b_1$ gives:
 
-$$
+```math
 \Delta b_1
 =
 -\frac{b}{2}
@@ -598,7 +598,7 @@ $$
 -
 \frac{b^2 - \frac{q b}{P_T}}{1+f}
 }
-$$
+```
 
 The implementation selects the executable root. In code, this corresponds to the `db_pool` calculation when a sell segment is matched against the constant-product pool down to a target price.
 
@@ -618,15 +618,15 @@ Let:
 
 The basic relation is:
 
-$$
+```math
 s = \sqrt{P}
-$$
+```
 
 and:
 
-$$
+```math
 P = s^2
-$$
+```
 
 Within an active price range, quote movement is linear in square-root price, while base movement is linear in inverse square-root price.
 
@@ -638,19 +638,19 @@ A buy moves price upward. Quote enters the active concentrated-liquidity range a
 
 Quote input:
 
-$$
+```math
 \Delta q_2 = L(s' - s)
-$$
+```
 
 Therefore:
 
-$$
+```math
 s' = s + \frac{\Delta q_2}{L}
-$$
+```
 
 Base output:
 
-$$
+```math
 \Delta b_2
 =
 L\left(
@@ -658,17 +658,17 @@ L\left(
 -
 \frac{1}{s'}
 \right)
-$$
+```
 
 Final concentrated-liquidity price:
 
-$$
+```math
 P'_{CL,buy}
 =
 \left(
 s + \frac{\Delta q_2}{L}
 \right)^2
-$$
+```
 
 ---
 
@@ -676,19 +676,19 @@ $$
 
 For a buy segment ending at target boundary price $P_T$, the target square-root price is:
 
-$$
+```math
 s_T = \sqrt{P_T}
-$$
+```
 
 For a target-boundary segment, the terminal square-root price $s'$ is known and equals $s_T$. The quote required to move active concentrated liquidity from $s$ to $s_T$ is:
 
-$$
+```math
 \Delta q_2 = L(s_T - s)
-$$
+```
 
 and the corresponding base output is:
 
-$$
+```math
 \Delta b_2
 =
 L\left(
@@ -696,7 +696,7 @@ L\left(
 -
 \frac{1}{s_T}
 \right)
-$$
+```
 
 This is the CL-side counterpart to the constant-product target-price formula. The CP side requires a quadratic because the reserve curve is hyperbolic. The CL side is linear in square-root price within the active range.
 
@@ -708,35 +708,35 @@ A sell moves price downward. Base enters the active concentrated-liquidity range
 
 Base input:
 
-$$
+```math
 \Delta b_2
 =
 L\left(
 \frac{1}{s'} - \frac{1}{s}
 \right)
-$$
+```
 
 Therefore:
 
-$$
+```math
 s'
 =
 \frac{1}{
 \frac{1}{s} + \frac{\Delta b_2}{L}
 }
-$$
+```
 
 Quote output:
 
-$$
+```math
 \Delta q_2
 =
 L(s-s')
-$$
+```
 
 Final concentrated-liquidity price:
 
-$$
+```math
 P'_{CL,sell}
 =
 \left(
@@ -744,7 +744,7 @@ P'_{CL,sell}
 \frac{1}{s} + \frac{\Delta b_2}{L}
 }
 \right)^2
-$$
+```
 
 ---
 
@@ -752,25 +752,25 @@ $$
 
 For a sell segment ending at target boundary price $P_T$, the target square-root price is again:
 
-$$
+```math
 s_T = \sqrt{P_T}
-$$
+```
 
 For a target-boundary segment, the terminal square-root price $s'$ is known and equals $s_T$. The base required to move active concentrated liquidity from $s$ down to $s_T$ is:
 
-$$
+```math
 \Delta b_2
 =
 L\left(
 \frac{1}{s_T} - \frac{1}{s}
 \right)
-$$
+```
 
 and the corresponding quote output is:
 
-$$
+```math
 \Delta q_2 = L(s-s_T)
-$$
+```
 
 Again, the CL target formula is direct because CL liquidity is linear in inverse square-root price for base movement.
 
@@ -805,46 +805,46 @@ When both constant-product and concentrated liquidity are active during a buy se
 
 The formulas in this section assume that active concentrated liquidity exists in the current segment, so $L > 0$, and that the quadratic is non-degenerate. If concentrated liquidity is inactive, execution falls back to the constant-product-only formulas. If no executable root exists inside the valid interval, the segment is not executable in this combined form.
 
-$$
+```math
 \Delta q = \Delta q_1 + \Delta q_2
-$$
+```
 
 where $\Delta q_1$ is routed into the constant-product pool and $\Delta q_2$ is routed into concentrated liquidity.
 
 The terminal prices must match:
 
-$$
+```math
 P'_{CP,buy} = P'_{CL,buy}
-$$
+```
 
 Substituting the final-price formulas:
 
-$$
+```math
 \frac{(q+\Delta q_1)(q+(1+f)\Delta q_1)}{q b}
 =
 \left(
 s + \frac{\Delta q-\Delta q_1}{L}
 \right)^2
-$$
+```
 
 This equation is solved for $\Delta q_1$. The result is a quadratic.
 
 Define:
 
-$$
+```math
 A = \frac{q b}{L^2} - (1+f)
-$$
+```
 
-$$
+```math
 B =
 2\Delta q\frac{q b}{L^2}
 +
 2s\frac{q b}{L}
 +
 q(2+f)
-$$
+```
 
-$$
+```math
 C =
 \Delta q^2\frac{q b}{L^2}
 +
@@ -853,17 +853,17 @@ C =
 s^2 q b
 -
 q^2
-$$
+```
 
 The coefficients are written so that the quadratic has the implementation-friendly form:
 
-$$
+```math
 A\Delta q_1^2 - B\Delta q_1 + C = 0
-$$
+```
 
 Then:
 
-$$
+```math
 \Delta q_1
 =
 \frac{B}{2A}
@@ -875,19 +875,19 @@ $$
 -
 \frac{C}{A}
 }
-$$
+```
 
 The implementation selects the root satisfying:
 
-$$
+```math
 0 \leq \Delta q_1 \leq \Delta q
-$$
+```
 
 Then:
 
-$$
+```math
 \Delta q_2 = \Delta q - \Delta q_1
-$$
+```
 
 | Mathematical notation | Related C++ name / expression | Meaning |
 |---:|---|---|
@@ -906,53 +906,53 @@ When both constant-product and concentrated liquidity are active during a sell s
 
 The formulas in this section assume that active concentrated liquidity exists in the current segment, so $L > 0$, and that the quadratic is non-degenerate. If concentrated liquidity is inactive, execution falls back to the constant-product-only formulas. If no executable root exists inside the valid interval, the segment is not executable in this combined form.
 
-$$
+```math
 \Delta b = \Delta b_1 + \Delta b_2
-$$
+```
 
 where $\Delta b_1$ is routed into the constant-product pool and $\Delta b_2$ is routed into concentrated liquidity.
 
 Let:
 
-$$
+```math
 u = \frac{1}{s}
-$$
+```
 
 The terminal prices must match:
 
-$$
+```math
 P'_{CP,sell} = P'_{CL,sell}
-$$
+```
 
 Substituting the final-price formulas:
 
-$$
+```math
 \frac{q b}{(b+\Delta b_1)(b+(1+f)\Delta b_1)}
 =
 \left(
 \frac{1}{
 u + \frac{\Delta b-\Delta b_1}{L}}
 \right)^2
-$$
+```
 
 This equation is solved for $\Delta b_1$. The result is again a quadratic.
 
 Define:
 
-$$
+```math
 A = \frac{q b}{L^2} - (1+f)
-$$
+```
 
-$$
+```math
 B =
 2\Delta b\frac{q b}{L^2}
 +
 2u\frac{q b}{L}
 +
 b(2+f)
-$$
+```
 
-$$
+```math
 C =
 \Delta b^2\frac{q b}{L^2}
 +
@@ -961,17 +961,17 @@ C =
 u^2 q b
 -
 b^2
-$$
+```
 
 The coefficients are written so that the quadratic has the implementation-friendly form:
 
-$$
+```math
 A\Delta b_1^2 - B\Delta b_1 + C = 0
-$$
+```
 
 Then:
 
-$$
+```math
 \Delta b_1
 =
 \frac{B}{2A}
@@ -983,19 +983,19 @@ $$
 -
 \frac{C}{A}
 }
-$$
+```
 
 The implementation selects the root satisfying:
 
-$$
+```math
 0 \leq \Delta b_1 \leq \Delta b
-$$
+```
 
 Then:
 
-$$
+```math
 \Delta b_2 = \Delta b - \Delta b_1
-$$
+```
 
 | Mathematical notation | Related C++ name / expression | Meaning |
 |---:|---|---|
@@ -1066,15 +1066,15 @@ From the taker's perspective, fees increase the total amount paid. From the pool
 
 This is why the CP buy formula uses both:
 
-$$
+```math
 q + \Delta q_1
-$$
+```
 
 for the swap-output curve, and:
 
-$$
+```math
 q + (1+f)\Delta q_1
-$$
+```
 
 for the fee-adjusted reserve movement.
 
