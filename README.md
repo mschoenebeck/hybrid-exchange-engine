@@ -68,7 +68,7 @@ The public `fp128` repository currently contains the complete design and API doc
 - **[Architecture and Mathematical Specification](docs/architecture.md)**  
   Detailed design, formulas, execution behavior, invariants, implementation mapping, and limitations.
 
-- **[Visual Brochure](docs/native-hybrid-exchange-engine-brochure.pdf)**  
+- **[Visual Brochure](docs/hybrid-exchange-engine-brochure.pdf)**  
   A concise visual introduction to the market-structure problem, the three liquidity models, native integration, and deployment possibilities.
 
 ## Current Repository Scope
